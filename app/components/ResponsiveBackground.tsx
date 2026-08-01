@@ -643,6 +643,26 @@ export default function ResponsiveBackground() {
         "Tier-based network rewards",
       ],
     },
+    {
+      tag: "Live",
+      topColor: "#fda4af",
+      accent: "#e11d48",
+      badgeGradient: "from-rose-500 to-red-600",
+      img: "/assets/We R The Nomads.jpeg",
+      title: "We R The Nomads",
+      label: "Cultural Partnership",
+      icon: "🎬",
+      labelGradient: "linear-gradient(135deg, #881337, #e11d48)",
+      desc: "Season of the Witch, the new feature film by Iranian artist and filmmaker Firouz FarmanFarmaian, brings together We R The Nomads and iRWA in a cultural and production partnership — exploring new models for financing independent cinema and connecting film, music and art with a global community.",
+      impact: "Independent cinema & cultural community",
+      href: "https://www.werthenomads.com/",
+      benefits: [
+        "Behind-the-scenes production access",
+        "Film, music & art community membership",
+        "Premiere & screening event invitations",
+        "Tier-based cultural experience rewards",
+      ],
+    },
   ];
 
   const rewards = [
