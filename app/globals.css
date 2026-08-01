@@ -1,0 +1,47 @@
+@import "./styles/fonts.css";
+@import "./styles/tailwind.css";
+@import "./styles/theme.css";
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px; /* compensate for fixed header */
+}
+
+/* Accessible focus ring using brand colour */
+:focus-visible {
+  outline: 2px solid #D42B27;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Prevent double-tap zoom delay on buttons and links */
+button, a, [role="button"], input, select, textarea {
+  touch-action: manipulation;
+}
+
+/* Prevent text selection flash on interactive elements */
+button, [role="button"] {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.shimmer-text {
+  background: linear-gradient(
+    110deg,
+    rgba(255,255,255,0.4) 25%,
+    rgba(255,255,255,0.9) 45%,
+    rgba(255,255,255,0.4) 65%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: shimmer 4s infinite linear;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.perspective-1400 { perspective: 1400px; }
+.transform-style-preserve-3d { transform-style: preserve-3d; }
