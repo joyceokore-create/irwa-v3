@@ -304,7 +304,7 @@ function ProjectCard({ p, i, noDelay }: { p: ProjectData; i: number; noDelay?: b
       {/* ── Content ── */}
       <div className="p-5 flex flex-col gap-3 flex-1">
         <div className="flex items-baseline gap-2">
-          <h3 className="text-lg font-bold text-black leading-tight">{p.title}</h3>
+          <h3 className="text-lg font-bold text-black leading-tight" style={{ wordBreak: "keep-all" }}>{p.title}</h3>
           {p.country && <span className="text-[10px] font-semibold text-black/35 uppercase tracking-wide flex-shrink-0">{p.country}</span>}
         </div>
         <p className="text-sm text-slate-500 leading-relaxed">{p.desc}</p>
@@ -661,6 +661,27 @@ export default function ResponsiveBackground() {
         "Film, music & art community membership",
         "Premiere & screening event invitations",
         "Tier-based cultural experience rewards",
+      ],
+    },
+    {
+      tag: "Live",
+      topColor: "#67e8f9",
+      accent: "#0891b2",
+      badgeGradient: "from-cyan-500 to-blue-600",
+      img: "/assets/chengdunew.jpeg",
+      title: "ACTC 文化交流 (Cultural Exchange)",
+      country: "China – Australia",
+      label: "Charity Partnership",
+      icon: "🤝",
+      labelGradient: "linear-gradient(135deg, #164e63, #0891b2)",
+      desc: "This is a cultural exchange programme between 5 cities in Australia, 5 cities in China, starting with Melbourne and Chengdu, with the ultimate vision of building centres populated by services for the Chinese community.",
+      impact: "Cultural exchange & community education",
+      href: "https://china.com.au",
+      benefits: [
+        "文化交流 (Cultural Exchange)",
+        "社区教育 (Community Education)",
+        "社区参与 (Community Engagement)",
+        "教育参访 (Education Visits)",
       ],
     },
   ];
