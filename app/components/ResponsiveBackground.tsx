@@ -264,11 +264,14 @@ type ProjectData = {
   tag: string; topColor: string; accent: string; img?: string; title: string;
   label: string; icon: string; labelGradient: string; desc: string;
   impact: string; href: string; benefits: string[]; country?: string;
+  /** Notice shown when the project has concluded; also switches the status pill to "Ended". */
+  ended?: string;
 };
 
 function ProjectCard({ p, i, noDelay }: { p: ProjectData; i: number; noDelay?: boolean }) {
   const [open, setOpen] = useState(false);
-  const isLive = p.tag !== "Coming soon";
+  const isEnded = Boolean(p.ended);
+  const isLive = !isEnded && p.tag !== "Coming soon";
 
   return (
     <motion.div
@@ -288,9 +291,9 @@ function ProjectCard({ p, i, noDelay }: { p: ProjectData; i: number; noDelay?: b
         )}
         {/* Status badge */}
         <div className="absolute top-3 left-3 z-10">
-          <span className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold backdrop-blur-sm border ${isLive ? "bg-black/50 text-emerald-300 border-emerald-400/40" : "bg-black/50 text-amber-300 border-amber-400/40"}`}>
-            <span className={`w-1.5 h-1.5 rounded-full inline-block ${isLive ? "bg-emerald-400" : "bg-amber-400 animate-pulse"}`} />
-            {isLive ? "Live" : "Coming soon"}
+          <span className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold backdrop-blur-sm border ${isEnded ? "bg-black/50 text-slate-300 border-slate-400/40" : isLive ? "bg-black/50 text-emerald-300 border-emerald-400/40" : "bg-black/50 text-amber-300 border-amber-400/40"}`}>
+            <span className={`w-1.5 h-1.5 rounded-full inline-block ${isEnded ? "bg-slate-400" : isLive ? "bg-emerald-400" : "bg-amber-400 animate-pulse"}`} />
+            {isEnded ? "Ended" : isLive ? "Live" : "Coming soon"}
           </span>
         </div>
         {/* iRWA type label */}
@@ -307,6 +310,11 @@ function ProjectCard({ p, i, noDelay }: { p: ProjectData; i: number; noDelay?: b
           <h3 className="text-lg font-bold text-black leading-tight" style={{ wordBreak: "keep-all" }}>{p.title}</h3>
           {p.country && <span className="text-[10px] font-semibold text-black/35 uppercase tracking-wide flex-shrink-0">{p.country}</span>}
         </div>
+        {p.ended && (
+          <p className="px-3 py-2 rounded-lg bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-600">
+            {p.ended}
+          </p>
+        )}
         <p className="text-sm text-slate-500 leading-relaxed">{p.desc}</p>
 
         {/* Unfold toggle */}
@@ -448,6 +456,7 @@ export default function ResponsiveBackground() {
       desc: "Connecting coffee drinkers to Kenyan farmers. 15,000 acres of emotional connection.",
       impact: "Health, education, tech centres",
       href: "https://irwapilot.digital",
+      ended: "This pilot project ended August 2026",
       benefits: [
         "Farm visit experience in Kenya",
         "Coffee subscription discounts",

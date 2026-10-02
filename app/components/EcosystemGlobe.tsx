@@ -12,7 +12,7 @@ const BLUE   = "#4E83B8";
 // ── iRWA Project nodes ───────────────────────────────────────────────────────
 const NODES = [
   { lat:  51.5, lng:  -0.1, color: RED,    city: "London",    project: "iRWA Hub",      token: "Main Token", status: "Live"   },
-  { lat:  -1.3, lng:  36.8, color: BLUE,   city: "Nairobi",   project: "Bean You",      token: "BYT",        status: "Live"   },
+  { lat:  -1.3, lng:  36.8, color: BLUE,   city: "Nairobi",   project: "Bean You",      token: "BYT",        status: "Ended"  },
   { lat:  41.4, lng:   2.2, color: PURPLE, city: "Barcelona", project: "Salvador Dalí", token: "DALI",       status: "Live"   },
   { lat:  59.3, lng:  18.1, color: BLUE,   city: "Stockholm", project: "SER Adoption",  token: "MCR",        status: "Active" },
   { lat:  41.9, lng:  12.5, color: RED,    city: "Vatican",   project: "God Metric",    token: "S/E Ratio",  status: "2014"   },
@@ -174,6 +174,7 @@ export default function EcosystemGlobe() {
       // Status dot
       const sc = node.status === "Live" || node.status === "Active" ? "#22c55e"
                : node.status === "Soon" ? "#f59e0b"
+               : node.status === "Ended" ? "#94a3b8"
                : BLUE;
       c.beginPath();
       c.arc(cx + CW - 14, cy + 51, 3.5, 0, Math.PI * 2);
