@@ -447,7 +447,7 @@ export default function ResponsiveBackground() {
       labelGradient: "linear-gradient(135deg, #064e3b, #059669)",
       desc: "Connecting coffee drinkers to Kenyan farmers. 15,000 acres of emotional connection.",
       impact: "Health, education, tech centres",
-      href: "https://beanyou.com",
+      href: "https://irwapilot.digital",
       benefits: [
         "Farm visit experience in Kenya",
         "Coffee subscription discounts",
