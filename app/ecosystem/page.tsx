@@ -796,8 +796,13 @@ export default function EcosystemPage() {
                         r={i === activeStep ? 18 : 10}
                         fill={step.color}
                         opacity={i === activeStep ? 0.22 : 0.05}
-                        animate={!rm && i === activeStep ? { r: [16, 26, 16], opacity: [0.22, 0.04, 0.22] } : {}}
-                        transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }} />
+                        initial={false}
+                        animate={!rm && i === activeStep
+                          ? { r: [16, 26, 16], opacity: [0.22, 0.04, 0.22] }
+                          : { r: i === activeStep ? 18 : 10, opacity: i === activeStep ? 0.22 : 0.05 }}
+                        transition={!rm && i === activeStep
+                          ? { duration: 1.4, repeat: Infinity, ease: "easeInOut" }
+                          : { duration: 0.3 }} />
                     );
                   })}
 
@@ -807,6 +812,9 @@ export default function EcosystemPage() {
                     const nx = 260 + 190 * Math.cos(a), ny = 260 + 190 * Math.sin(a);
                     return (
                       <motion.circle key={i} cx={nx} cy={ny}
+                        r={i === activeStep ? 7 : 4}
+                        opacity={i === activeStep ? 1 : 0.45}
+                        initial={false}
                         animate={{ r: i === activeStep ? 7 : 4, opacity: i === activeStep ? 1 : 0.45 }}
                         transition={{ duration: 0.35 }}
                         fill={step.color} />

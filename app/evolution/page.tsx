@@ -86,7 +86,7 @@ const TIMELINE: TimelineItem[] = [
   {
     year: "2024",
     title: "Retail",
-    desc: "Launch of Beanyou.com.",
+    desc: "Launch of irwapilot.digital.",
   },
   {
     year: "2026",
