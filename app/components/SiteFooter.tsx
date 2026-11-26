@@ -20,7 +20,7 @@ const SOCIAL_LINKS = [
   },
   {
     label: "X",
-    href: "https://x.com/irwadigital",
+    href: "https://x.com/irwadotdigital",
     path: "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.732-8.853L1.999 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z",
   },
   {
@@ -182,6 +182,20 @@ export default function SiteFooter({
               className="object-contain"
             />
           </div>
+
+          {/* Publisher credit */}
+          <a
+            href="https://www.cceg.org.uk/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={isDark
+              ? "md:flex-1 md:px-4 md:text-center text-xs md:text-sm leading-snug text-white/45 hover:text-white transition-colors duration-200"
+              : "md:flex-1 md:px-4 md:text-center text-xs md:text-sm leading-snug text-black/45 hover:text-black transition-colors duration-200"
+            }
+          >
+            Published by{" "}
+            <span className="font-semibold">Centre for Citizenship, Enterprise and Governance</span>
+          </a>
 
           <div className="flex flex-wrap gap-1 items-center">
             {SOCIAL_LINKS.map((s) => (
