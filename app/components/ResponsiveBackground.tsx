@@ -763,6 +763,7 @@ export default function ResponsiveBackground() {
       topColor: "#fde047",
       accent: "#ca8a04",
       badgeGradient: "from-yellow-400 to-amber-500",
+      img: "/assets/lemonpop-workshops.jpg",
       title: "Lemonpop Workshops",
       country: "UK",
       label: "Creative Wellbeing",
