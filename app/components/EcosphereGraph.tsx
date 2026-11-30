@@ -44,8 +44,9 @@ export default function EcosphereGraph() {
         {/* ── Decorative concentric rings ───────────────────────────────── */}
         {/* Innermost glow ring */}
         <motion.circle cx={CX} cy={CY} r={72} fill="none" stroke={RED} strokeWidth="1.5"
-          animate={rm ? {} : { r: [70, 80, 70], opacity: [0.25, 0.55, 0.25] }}
-          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }} />
+          initial={false}
+          animate={rm ? { r: 72, opacity: 0.4 } : { r: [70, 80, 70], opacity: [0.25, 0.55, 0.25] }}
+          transition={rm ? { duration: 0.3 } : { duration: 3, repeat: Infinity, ease: "easeInOut" }} />
 
         {/* Inner orbit track */}
         <motion.circle cx={CX} cy={CY} r={130} fill="none" stroke={PURPLE} strokeWidth="1"
@@ -78,15 +79,17 @@ export default function EcosphereGraph() {
         {/* ── Inner node glow rings (SVG underneath HTML pills) ─────────── */}
         {INNER.map((n, i) => (
           <motion.circle key={n.id + "-g"} cx={n.x} cy={n.y} r={18} fill="none" stroke={n.color}
-            animate={rm ? { opacity: 0.18 } : { r: [16, 26, 16], opacity: [0.2, 0, 0.2] }}
-            transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut", delay: i * 0.45 }} />
+            initial={false}
+            animate={rm ? { r: 18, opacity: 0.18 } : { r: [16, 26, 16], opacity: [0.2, 0, 0.2] }}
+            transition={rm ? { duration: 0.3 } : { duration: 2.4, repeat: Infinity, ease: "easeInOut", delay: i * 0.45 }} />
         ))}
 
         {/* ── Outer node glow rings ─────────────────────────────────────── */}
         {OUTER.map((n, i) => (
           <motion.circle key={n.id + "-g"} cx={n.x} cy={n.y} r={20} fill="none" stroke={n.color}
-            animate={rm ? { opacity: 0.15 } : { r: [18, 30, 18], opacity: [0.15, 0, 0.15] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: i * 0.35 }} />
+            initial={false}
+            animate={rm ? { r: 20, opacity: 0.15 } : { r: [18, 30, 18], opacity: [0.15, 0, 0.15] }}
+            transition={rm ? { duration: 0.3 } : { duration: 3, repeat: Infinity, ease: "easeInOut", delay: i * 0.35 }} />
         ))}
 
         {/* ── Traveling dots along inner lines ─────────────────────────── */}
