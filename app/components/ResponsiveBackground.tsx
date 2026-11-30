@@ -720,7 +720,7 @@ export default function ResponsiveBackground() {
       topColor: "#a5b4fc",
       accent: "#4f46e5",
       badgeGradient: "from-indigo-500 to-violet-600",
-      img: "/assets/metagrammar-collective.jpg",
+      img: "/assets/metagrammar-collective-banner.jpg",
       title: "The Metagrammar Collective",
       country: "Austria",
       label: "Research Collective",
