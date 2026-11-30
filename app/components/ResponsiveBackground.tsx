@@ -51,7 +51,7 @@ const INTERNS: Collaborator[] = [
   { name: "Ishmael Gawuga",   role: "EV",  linkedin: "https://www.linkedin.com/in/ishmael-gawuga-a638b0170/",    img: "/assets/ishmael.jpeg" },
   { name: "Yutong Chen",      role: "Zut", linkedin: "https://www.linkedin.com/in/yutong-chen-6156a7389",        img: "/assets/yutong.jpeg" },
   { name: "Yixin Shen",       role: "Zut", linkedin: "https://www.linkedin.com/in/yixin-shen-152b77373",         img: "/assets/yixin.jpeg" },
-  { name: "Zehan Guo",        role: "iRWA", linkedin: "https://www.linkedin.com/in/zehan-guo-leeds/",            img: null },
+  { name: "Zehan Guo",        role: "iRWA", linkedin: "https://www.linkedin.com/in/zehan-guo-leeds/",            img: "/assets/Zehan.jpeg" },
 ];
 
 const THOUGHT_LEADERS: Collaborator[] = [
@@ -699,6 +699,7 @@ export default function ResponsiveBackground() {
       topColor: "#86efac",
       accent: "#16a34a",
       badgeGradient: "from-green-500 to-emerald-600",
+      img: "/assets/diya-eco-farms.jpg",
       title: "Diya Eco Farms",
       country: "South Africa",
       label: "Regenerative Farming",
@@ -719,7 +720,9 @@ export default function ResponsiveBackground() {
       topColor: "#a5b4fc",
       accent: "#4f46e5",
       badgeGradient: "from-indigo-500 to-violet-600",
+      img: "/assets/metagrammar-collective.jpg",
       title: "The Metagrammar Collective",
+      country: "Austria",
       label: "Research Collective",
       icon: "∞",
       labelGradient: "linear-gradient(135deg, #312e81, #4f46e5)",
@@ -760,6 +763,7 @@ export default function ResponsiveBackground() {
       accent: "#ca8a04",
       badgeGradient: "from-yellow-400 to-amber-500",
       title: "Lemonpop Workshops",
+      country: "UK",
       label: "Creative Wellbeing",
       icon: "🎨",
       labelGradient: "linear-gradient(135deg, #713f12, #ca8a04)",
